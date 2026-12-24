@@ -14,9 +14,10 @@
   <p>
     <a href="#-inicio-rápido">Inicio rápido</a> ·
     <a href="#-características">Características</a> ·
-    <a href="#-arquitectura">Arquitectura</a> ·
+    <a href="#️-arquitectura">Arquitectura</a> ·
     <a href="#-pruebas">Pruebas</a> ·
-    <a href="#-lo-que-todavía-no-existe">Limitaciones</a>
+    <a href="#-lo-que-todavía-no-existe">Limitaciones</a> ·
+    <a href="#-contribuir">Contribuir</a>
   </p>
 </div>
 
