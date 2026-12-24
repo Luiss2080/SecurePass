@@ -89,7 +89,7 @@ export default function GeneratorPage() {
             <div className="flex items-center justify-between">
                <div className="flex gap-2">
                  {[...Array(4)].map((_, i) => (
-                   <div key={i} className={`h-2 w-8 rounded-full ${i < passwordStrength.score ? 'bg-green-400' : 'bg-white/20'}`}></div>
+                   <div key={i} className={`h-2 w-8 rounded-full ${i < Math.ceil(passwordStrength.score / 25) ? 'bg-green-400' : 'bg-white/20'}`}></div>
                  ))}
                </div>
                <CopyButton text={password} disabled={!password} variant="icon-white" />
@@ -121,10 +121,10 @@ export default function GeneratorPage() {
                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                </svg>
              </div>
-             <div className="text-2xl font-bold text-gray-900">{passwordStrength.score}/4</div>
+             <div className="text-2xl font-bold text-gray-900">{passwordStrength.score}/100</div>
              <div className="text-sm text-gray-500 font-medium">Nivel de Fortaleza</div>
              <div className="mt-4 h-2 bg-orange-100 rounded-full overflow-hidden">
-               <div className="h-full bg-orange-500 rounded-full" style={{ width: `${(passwordStrength.score/4)*100}%` }}></div>
+               <div className="h-full bg-orange-500 rounded-full" style={{ width: `${passwordStrength.score}%` }}></div>
              </div>
           </div>
 
