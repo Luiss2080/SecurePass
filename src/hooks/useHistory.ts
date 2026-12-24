@@ -4,7 +4,7 @@ export interface HistoryItem {
   id: string;
   password: string;
   timestamp: number;
-  strength: number; // 0-4
+  strength: number; // 0-100
 }
 
 const HISTORY_KEY = 'securepass_history';

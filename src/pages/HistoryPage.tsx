@@ -1,6 +1,15 @@
 import { useHistory } from '../hooks/useHistory';
 import CopyButton from '../components/ui/CopyButton';
 import { useState } from 'react';
+import { STRENGTH_THRESHOLDS } from '../constants/password.constants';
+
+// Agrupa la puntuación (0-100) con los mismos umbrales que el generador;
+// "Fuerte" y "Muy Fuerte" se muestran juntas.
+const getStrengthGroup = (strength: number) => {
+  if (strength < STRENGTH_THRESHOLDS.WEAK) return 'weak';
+  if (strength < STRENGTH_THRESHOLDS.MEDIUM) return 'medium';
+  return 'strong';
+};
 
 export default function HistoryPage() {
   const { history, clearHistory, deleteItem } = useHistory();
@@ -22,17 +31,13 @@ export default function HistoryPage() {
   };
 
   const total = history.length;
-  const strongCount = history.filter(h => h.strength === 4).length;
-  const weakCount = history.filter(h => h.strength <= 2).length;
+  const strongCount = history.filter(h => getStrengthGroup(h.strength) === 'strong').length;
+  const weakCount = history.filter(h => getStrengthGroup(h.strength) === 'weak').length;
   const avgStrength = total ? (history.reduce((acc, h) => acc + h.strength, 0) / total).toFixed(1) : '0.0';
 
   const filteredHistory = history.filter(item => {
     const matchesSearch = item.password.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesStrength = 
-      filterStrength === 'all' ? true :
-      filterStrength === 'weak' ? item.strength <= 2 :
-      filterStrength === 'medium' ? item.strength === 3 :
-      item.strength === 4;
+    const matchesStrength = filterStrength === 'all' || getStrengthGroup(item.strength) === filterStrength;
     return matchesSearch && matchesStrength;
   });
 
@@ -46,8 +51,9 @@ export default function HistoryPage() {
   };
 
   const getStrengthLabel = (strength: number) => {
-    if (strength <= 2) return { text: 'Débil', class: 'bg-red-50 text-red-700 border-red-100' };
-    if (strength === 3) return { text: 'Media', class: 'bg-yellow-50 text-yellow-700 border-yellow-100' };
+    const group = getStrengthGroup(strength);
+    if (group === 'weak') return { text: 'Débil', class: 'bg-red-50 text-red-700 border-red-100' };
+    if (group === 'medium') return { text: 'Media', class: 'bg-yellow-50 text-yellow-700 border-yellow-100' };
     return { text: 'Fuerte', class: 'bg-green-50 text-green-700 border-green-100' };
   };
 
