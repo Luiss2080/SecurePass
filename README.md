@@ -30,6 +30,15 @@ Capturas reales de la aplicación local (la contraseña generada se desenfocó a
 | :---: | :---: |
 | <img src="docs/screenshots/generador.png" alt="Pantalla del generador con la contraseña desenfocada, medidor de fortaleza y panel de personalización" /> | <img src="docs/screenshots/analizador.png" alt="Analizador con una cadena de ejemplo: fortaleza 96/100, 118 bits de entropía y checklist de seguridad" /> |
 
+### 📱 Más capturas
+
+Las contraseñas del historial se desenfocaron a propósito para la captura; la app las muestra en claro. Pulsa una imagen para verla en grande.
+
+| | |
+|:---:|:---:|
+| <a href="docs/screenshots/historial.png"><img src="docs/screenshots/historial.png" alt="Historial con cinco contraseñas desenfocadas, su fortaleza y fecha" width="420" /></a><br /><sub>Historial con búsqueda, filtros y exportación a CSV</sub> | <a href="docs/screenshots/analizador-cadena-debil.png"><img src="docs/screenshots/analizador-cadena-debil.png" alt="Analizador con una cadena débil: 27 sobre 100 y 31 bits de entropía" width="420" /></a><br /><sub>Analizador con una cadena débil de ejemplo</sub> |
+| <a href="docs/screenshots/configuracion.png"><img src="docs/screenshots/configuracion.png" alt="Página de configuración con tarjetas General, Apariencia y Cuenta" width="420" /></a><br /><sub>Configuración (varios controles aún no actúan)</sub> | <a href="docs/screenshots/acerca-de.png"><img src="docs/screenshots/acerca-de.png" alt="Página Acerca de con privacidad, código abierto y tecnologías" width="420" /></a><br /><sub>Acerca de</sub> |
+
 ## ✨ Características
 
 | Característica | Detalle |
@@ -39,7 +48,7 @@ Capturas reales de la aplicación local (la contraseña generada se desenfocó a
 | ⏱️ Auto-generación | Casilla "Auto (3s)" que regenera la contraseña cada 3 segundos. |
 | 📏 Medidor de fortaleza | Puntuación heurística 0-100 (longitud, variedad y penalizaciones por repeticiones y patrones) con cuatro niveles. |
 | 🔍 Analizador | Escribe una cadena y obtiene fortaleza, entropía estimada en bits, tamaño del alfabeto usado, checklist y un tiempo estimado de fuerza bruta (a 10 000 millones de intentos/s). |
-| 🕘 Historial | Guarda hasta 50 contraseñas generadas en `localStorage`, con búsqueda, filtro por fortaleza, borrado y exportación a CSV. |
+| 🕘 Historial | Guarda hasta 50 contraseñas generadas en `localStorage`, con búsqueda, borrado y exportación a CSV. Tiene filtro por fortaleza, pero hoy no clasifica bien (ver [limitaciones](#-lo-que-todavía-no-existe)). |
 | 📋 Copiar | Copia con un clic; opcionalmente vacía el portapapeles a los 30 s (ajuste "clipboardAutoClear"). |
 | 🧭 Páginas | Generador, Analizador, Historial, Configuración, Documentación, Soporte, Estado, Consejos y Acerca de, con enrutado por `react-router-dom`. |
 
@@ -115,6 +124,8 @@ Lo que debes saber:
 
 ## 🚧 Lo que todavía no existe
 
+- En Configuración, los colores de «Tema de Acento» y el botón «Exportar mis datos» no tienen acción asociada.
+- **No está adaptada a móvil:** a 390 px la barra lateral tapa casi todo el contenido.
 - Sin pruebas automatizadas (el CI solo compila).
 - En **Configuración**, solo "vaciar portapapeles" tiene efecto. Los ajustes de *modo oscuro*, *copia automática* y *notificaciones* se guardan en `localStorage` pero ningún otro código los lee: hoy no cambian nada.
 - Las carpetas `src/configuracion`, `src/logica`, `src/tipos` y `src/utilidades` (una reorganización en español) **no se importan desde la aplicación**; la app usa `constants/`, `services/` y `types/`. Están duplicadas y sin usar.
